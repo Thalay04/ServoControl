@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>ESP32 Control</title>
+<script src="https://unpkg.com/mqtt/dist/mqtt.min.js"></script>
+
+<style>
+body { font-family: Arial; background:#111; color:#fff; text-align:center; }
+.card { background:#222; margin:10px; padding:20px; border-radius:10px; }
+button { padding:12px; margin:5px; font-size:16px; }
+input { width:80%; }
+</style>
+</head>
+
+<body>
+
+<h2>ESP32 CONTROL</h2>
+
+<div class="card">
+<h3>LEDs</h3>
+<button onclick="led(0,1)">LED1 ON</button>
+<button onclick="led(0,0)">OFF</button><br>
+<button onclick="led(1,1)">LED2 ON</button>
+<button onclick="led(1,0)">OFF</button><br>
+<button onclick="led(2,1)">LED3 ON</button>
+<button onclick="led(2,0)">OFF</button><br>
+<button onclick="led(3,1)">LED4 ON</button>
+<button onclick="led(3,0)">OFF</button>
+</div>
+
+<div class="card">
+<h3>Servo 1</h3>
+<input type="range" min="0" max="180" value="90" oninput="s1(this.value)">
+</div>
+
+<div class="card">
+<h3>Servo 2</h3>
+<input type="range" min="0" max="180" value="90" oninput="s2(this.value)">
+</div>
+
+<div class="card">
+<h3>Modes</h3>
+<button onclick="mode(1)">30s Sweep</button>
+<button onclick="mode(2)">60s Sweep</button>
+</div>
+
+<script>
+const client = mqtt.connect("wss://broker.hivemq.com:8884/mqtt");
+
+function led(n,s){
+  client.publish("home/thalay123/control","L,"+n+","+s);
+}
+
+function s1(v){
+  client.publish("home/thalay123/control","S1,"+v);
+}
+
+function s2(v){
+  client.publish("home/thalay123/control","S2,"+v);
+}
+
+function mode(m){
+  client.publish("home/thalay123/control","M,"+m);
+}
+</script>
+
+</body>
+</html>
